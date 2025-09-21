@@ -1,0 +1,198 @@
+*{
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body{
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 20px;
+}
+.container {
+background: rgba(255, 255, 255, 0.95);
+backdrop-filter: blur(20px);
+border-radius: 30px;
+padding: 40px;
+box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+text-align: center;
+max-width: 400px;
+width: 100%;
+border: 1px solid rgba(255, 255, 255, 0.2);
+}
+h1{
+color: #2d3748;
+font-size: 2.5rem;
+font-weight: 700;
+margin-bottom: 30px;
+text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.time-display {
+background: linear-gradient(145deg, #f7fafc, #edf2f7);
+border-radius: 20px;
+padding: 30px 20px;
+margin-bottom: 30px;
+box-shadow: inset 5px 5px 15px rgba(0, 0, 0, 0.1), inset -5px -5px 15px rgba(255, 255, 255, 0.7);
+border: 2px solid rgba(255, 255, 255, 0.5);
+}
+.mainDiv {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 8px;
+font-family: 'Courier New', monospace;
+font-size: 3rem;
+font-weight: bold;
+color: #2d3748;
+text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+.time-unit {
+background: linear-gradient(145deg, #ffffff, #f1f5f9);
+padding: 15px 12px;
+border-radius: 12px;
+min-width: 80px;
+box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.1), -3px -3px 8px rgba(255, 255, 255, 0.8);
+transition: all 0.3s ease;
+}
+.time-unit:hover {
+transform: translateY(-2px);
+box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.15), -5px -5px 15px rgba(255, 255, 255, 0.9);
+}
+.separator {
+font-size: 2.5rem;
+color: #667eea;
+font-weight: bold;
+animation: pulse 1s infinite;
+}
+@keyframes pulse {
+0%, 100% { opacity: 1; }
+50% { opacity: 0.5; }
+}
+.time-labels {
+display: flex;
+justify-content: center;
+gap: 80px;
+margin-top: 15px;
+font-size: 0.9rem;
+color: #718096;
+font-weight: 600;
+}
+#buttonsDiv {
+display: flex;
+gap: 15px;
+justify-content: center;
+flex-wrap: wrap;
+}
+button {
+padding: 15px 25px;
+border: none;
+border-radius: 50px;
+font-size: 1.1rem;
+font-weight: 600;
+cursor: pointer;
+transition: all 0.3s ease;
+min-width: 100px;
+position: relative;
+overflow: hidden;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+button:before {
+content: '';
+position: absolute;
+top: 0;
+left: -100%;
+width: 100%;
+height: 100%;
+background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+transition: left 0.5s;
+}
+button:hover:before {
+left: 100%;
+}
+#startBtn {
+background: linear-gradient(145deg, #48bb78, #38a169);
+color: white;
+box-shadow: 0 8px 20px rgba(72, 187, 120, 0.3);
+}
+#startBtn:hover:not(:disabled) {
+background: linear-gradient(145deg, #38a169, #2f855a);
+transform: translateY(-2px);
+box-shadow: 0 12px 25px rgba(72, 187, 120, 0.4);
+}
+#startBtn:disabled {
+background: linear-gradient(145deg, #a0aec0, #718096);
+cursor: not-allowed;
+transform: none;
+box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+.stop-btn {
+background: linear-gradient(145deg, #f56565, #e53e3e);
+color: white;
+box-shadow: 0 8px 20px rgba(245, 101, 101, 0.3);
+}
+.stop-btn:hover {
+background: linear-gradient(145deg, #e53e3e, #c53030);
+transform: translateY(-2px);
+box-shadow: 0 12px 25px rgba(245, 101, 101, 0.4);
+}
+.reset-btn {
+background: linear-gradient(145deg, #667eea, #5a67d8);
+color: white;
+box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+}
+.reset-btn:hover {
+background: linear-gradient(145deg, #5a67d8, #4c51bf);
+transform: translateY(-2px);
+box-shadow: 0 12px 25px rgba(102, 126, 234, 0.4);
+}
+button:active {
+transform: translateY(1px);
+}
+/* Mobile responsiveness */
+@media (max-width: 480px) {
+.container {
+padding: 30px 20px;
+margin: 10px;
+}
+h1{
+font-size: 2rem;
+margin-bottom: 25px;
+}
+.mainDiv {
+font-size: 2.5rem;
+gap: 5px;
+}
+.time-unit {
+min-width: 65px;
+padding: 12px 8px;
+}
+.time-labels {
+gap: 60px;
+font-size: 0.8rem;
+}
+button {
+padding: 12px 20px;
+font-size: 1rem;
+min-width: 85px;
+}
+#buttonsDiv {
+gap: 10px;
+}
+}
+/* Running animation */
+.running .time-display {
+animation: glow 2s infinite alternate;
+}
+@keyframes glow {
+from {
+box-shadow: inset 5px 5px 15px rgba(0, 0, 0, 0.1), inset -5px -5px 15px rgba(255, 255, 255, 0.7);
+}
+to {
+box-shadow: inset 5px 5px 15px rgba(102, 126, 234, 0.2), inset -5px -5px 15px rgba(255, 255, 255, 0.9),
+0 0 20px rgba(102, 126, 234, 0.3);
+}
+}
